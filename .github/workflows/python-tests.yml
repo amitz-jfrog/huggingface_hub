@@ -12,6 +12,10 @@ on:
     paths-ignore:
       - "docs/**"
 
+permissions:
+  contents: read
+  id-token: write
+
 jobs:
   check-imports:
     # Catch missing dependencies: install only base requirements and verify all public imports work.
@@ -22,6 +26,8 @@ jobs:
         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405  # v6.2.0
         with:
           python-version: "3.14"
+      - name: Setup JFrog Fly
+        uses: jfrog/fly-action@v1
       - name: Install base dependencies only
         run: |
           pip install --upgrade uv
@@ -57,6 +63,9 @@ jobs:
         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405  # v6.2.0
         with:
           python-version: ${{ matrix.python-version }}
+
+      - name: Setup JFrog Fly
+        uses: jfrog/fly-action@v1
 
       # Setup venv
       # TODO: revisit when https://github.com/astral-sh/uv/issues/1526 is addressed.
@@ -174,6 +183,9 @@ jobs:
         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405  # v6.2.0
         with:
           python-version: ${{ matrix.python-version }}
+
+      - name: Setup JFrog Fly
+        uses: jfrog/fly-action@v1
 
       # Setup venv
       # TODO: revisit when https://github.com/astral-sh/uv/issues/1526 is addressed.

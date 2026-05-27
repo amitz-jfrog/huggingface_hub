@@ -293,6 +293,8 @@ jobs:
       - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405  # v6.2.0
         with:
           python-version: "3.10"
+      - name: Setup JFrog Fly
+        uses: jfrog/fly-action@v1
       - name: Install build frontend
         run: pip install build
       - name: Build package
@@ -348,6 +350,8 @@ jobs:
       - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405  # v6.2.0
         with:
           python-version: "3.10"
+      - name: Setup JFrog Fly
+        uses: jfrog/fly-action@v1
       - name: Install build frontend
         run: pip install build
       - name: Build hf CLI package
@@ -394,6 +398,7 @@ jobs:
   release-notes:
     permissions:
       contents: write   # create and edit GitHub releases
+      id-token: write
     needs: prepare
     runs-on: ubuntu-latest
     steps:
@@ -436,6 +441,9 @@ jobs:
         if: ${{ inputs.release_type == 'minor-prerelease' && steps.check_draft.outputs.skip != 'true' }}
         with:
           python-version: "3.12"
+      - name: Setup JFrog Fly
+        uses: jfrog/fly-action@v1
+        if: ${{ inputs.release_type == 'minor-prerelease' && steps.check_draft.outputs.skip != 'true' }}
       - name: Install dependencies
         if: ${{ inputs.release_type == 'minor-prerelease' && steps.check_draft.outputs.skip != 'true' }}
         run: pip install PyGithub
@@ -542,6 +550,7 @@ jobs:
   slack-message:
     permissions:
       contents: write  # need write to list draft releases
+      id-token: write
     needs: [prepare, release-notes]
     # Use !cancelled() so this job runs even if release-notes failed (we fetch the draft directly from GitHub).
     # This also allows re-running this job after manually editing the draft release notes.
@@ -555,6 +564,9 @@ jobs:
       - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405  # v6.2.0
         with:
           python-version: "3.12"
+
+      - name: Setup JFrog Fly
+        uses: jfrog/fly-action@v1
 
       - name: Install dependencies
         run: pip install PyGithub
@@ -677,6 +689,7 @@ jobs:
   social-posts:
     permissions:
       contents: write  # need write to list draft releases
+      id-token: write
     needs: [prepare, release-notes]
     # Use !cancelled() so this job runs even if release-notes failed (we fetch the draft directly from GitHub).
     # This also allows re-running this job after manually editing the draft release notes.
@@ -690,6 +703,9 @@ jobs:
       - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405  # v6.2.0
         with:
           python-version: "3.12"
+
+      - name: Setup JFrog Fly
+        uses: jfrog/fly-action@v1
 
       - name: Install dependencies
         run: pip install -e .
@@ -805,6 +821,7 @@ jobs:
   test-downstream:
     permissions:
       contents: read
+      id-token: write
     needs: [prepare, publish-pypi]
     if: ${{ needs.prepare.outputs.is_prerelease == 'true' }}
     runs-on: ubuntu-latest
@@ -813,6 +830,13 @@ jobs:
       matrix:
         target-repo: ["transformers", "datasets", "diffusers", "sentence-transformers"]
     steps:
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405  # v6.2.0
+        with:
+          python-version: "3.12"
+
+      - name: Setup JFrog Fly
+        uses: jfrog/fly-action@v1
+
       - name: Wait for prerelease to be available on PyPI
         env:
           VERSION: ${{ needs.prepare.outputs.version }}
@@ -1005,6 +1029,7 @@ jobs:
   sync-hf-cli-skill:
     permissions:
       contents: read   # write operations use app token
+      id-token: write
     needs: prepare
     if: ${{ needs.prepare.outputs.is_prerelease != 'true' }}
     runs-on: ubuntu-latest
@@ -1018,6 +1043,9 @@ jobs:
         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405  # v6.2.0
         with:
           python-version: "3.12"
+
+      - name: Setup JFrog Fly
+        uses: jfrog/fly-action@v1
 
       - name: Install dependencies
         run: pip install -e .

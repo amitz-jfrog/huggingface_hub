@@ -9,6 +9,11 @@ on:
       tag:
         description: "Tag to test (e.g., 0.30.0rc2)"
         required: true
+
+permissions:
+  contents: read
+  id-token: write
+
 jobs:
   trigger_rc_testing:
     runs-on: ubuntu-latest
@@ -19,6 +24,13 @@ jobs:
         target-repo: ["transformers", "datasets", "diffusers", "sentence-transformers"]
 
     steps:
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405  # v6.2.0
+        with:
+          python-version: "3.12"
+
+      - name: Setup JFrog Fly
+        uses: jfrog/fly-action@v1
+
       - name: Determine version from tag
         id: get-version
         env: 
