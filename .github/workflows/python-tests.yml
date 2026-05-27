@@ -60,8 +60,8 @@ jobs:
       - name: Build package
         run: |
           source .venv/bin/activate
-          pip install build
-          python -m build
+          uv pip install build
+          uv build
 
       - name: Upload wheels to Fly
         uses: jfrog/fly-action/upload@v1

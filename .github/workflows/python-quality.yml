@@ -45,7 +45,11 @@ jobs:
           uv venv
 
       - name: Install dependencies
-        run: uv pip install "huggingface_hub[dev] @ ."
+        run: |
+          uv pip install "huggingface_hub[dev] @ ."
 
-      - run: .venv/bin/ruff check tests src
-      - run: .venv/bin/ruff format --check tests src
+      - name: Ruff check
+        run: .venv/bin/ruff check tests src
+
+      - name: Ruff format check
+        run: .venv/bin/ruff format --check tests src

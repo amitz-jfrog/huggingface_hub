@@ -843,9 +843,7 @@ class TestHttpxFollowRelativeRedirectsWithBackoff:
             )
 
         with patch("huggingface_hub.utils._http.http_backoff", fake_backoff):
-            response = _httpx_follow_relative_redirects_with_backoff(
-                "HEAD", "https://huggingface.co/x", headers={}
-            )
+            response = _httpx_follow_relative_redirects_with_backoff("HEAD", "https://huggingface.co/x", headers={})
 
         assert response.status_code == 307
         assert len(calls) == 3
