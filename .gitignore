@@ -143,3 +143,5 @@ tmp*
 
 # Release notes generation output
 .release-notes/
+.fly/
+.cursor/rules/fly-decision-records.mdc

@@ -8,6 +8,10 @@ on:
 env:
   HF_TOKEN: ${{ secrets.HUGGINGFACE_PRODUCTION_USER_TOKEN }}
 
+permissions:
+  contents: read
+  id-token: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -18,6 +22,9 @@ jobs:
         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405  # v6.2.0
         with:
           python-version: 3.13
+
+      - name: Setup JFrog Fly
+        uses: jfrog/fly-action@v1
 
       # Install dependencies
       - name: Configure and install dependencies
