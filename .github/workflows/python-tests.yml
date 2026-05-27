@@ -68,4 +68,6 @@ jobs:
         with:
           name: huggingface-hub
           version: ${{ github.sha }}
-          files: dist/*.whl,dist/*.tar.gz
+          files: |
+            dist/*.whl
+            dist/*.tar.gz
